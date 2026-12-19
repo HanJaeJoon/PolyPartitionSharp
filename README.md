@@ -1,5 +1,7 @@
-## PolyPartitionSharp
+# PolyPartitionSharp
 
+[![NuGet](https://img.shields.io/nuget/v/PolyPartitionSharp)](https://www.nuget.org/packages/PolyPartitionSharp)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/PolyPartitionSharp)](https://www.nuget.org/packages/PolyPartitionSharp)
 [![Build](https://github.com/HanJaeJoon/PolyPartitionSharp/actions/workflows/nuget-publish.yml/badge.svg)](https://github.com/HanJaeJoon/PolyPartitionSharp/actions/workflows/nuget-publish.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
