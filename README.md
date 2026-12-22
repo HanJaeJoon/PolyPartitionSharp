@@ -66,8 +66,8 @@ if (PolyPartition.TryTriangulateEC([outer, hole], out List<Polygon> triangles))
 - Non-hole polygons counter-clockwise, holes clockwise, and every hole strictly inside its outer
   polygon (not touching its edges or vertices).
 
-Other input is not rejected up front. Depending on the algorithm it returns `false`, or `true` with
-zero-area or clockwise triangles, non-convex parts, or NaN areas; see the
+Other input is not rejected up front (only a null polygon or list throws). Depending on the algorithm
+it returns `false`, or `true` with zero-area or clockwise triangles, non-convex parts, or NaN areas; see the
 [per-algorithm table](https://github.com/HanJaeJoon/PolyPartitionSharp/blob/main/docs/dogfooding/round1.md#degenerate-input-that-is-out-of-contract-but-common).
 
 ## Algorithms
@@ -95,12 +95,14 @@ returns `true` with wrong output:
 
 - **A. `TryConvexPartitionOPT` can return non-convex parts** (about 5% of random simple polygons;
   areas still add up). Workaround: check every part for convexity before using it, e.g. as a collider.
-- **B. `TryMonotonePartition` with holes can return pieces that are neither simple nor monotone**
-  (about 7% of random polygons with holes; `TryTriangulateMONO` then returns `false`).
+- **B. `TryMonotonePartition` can return pieces that are neither simple nor monotone**
+  (about 7% of random polygons with holes, and about 0.2% of random polygons without holes;
+  `TryTriangulateMONO` then returns `false`).
   Workaround: prefer `TryTriangulateEC` for polygons with holes, or validate the MONO pieces.
 - **C. MONO accepts a counter-clockwise hole and fills it**: `TryTriangulateMONO` and
-  `TryMonotonePartition` triangulate the hole as solid (EC and HM return `false`).
-  Workaround: call `SetOrientation(PolygonOrientation.Clockwise)` on every hole before MONO.
+  `TryMonotonePartition` triangulate the hole as solid, and `TryRemoveHoles` merges it as extra area
+  (EC and HM return `false`).
+  Workaround: call `SetOrientation(PolygonOrientation.Clockwise)` on every hole first.
 
 Repro inputs and numbers: [dogfooding round 1](https://github.com/HanJaeJoon/PolyPartitionSharp/blob/main/docs/dogfooding/round1.md#upstream-defects-reproduced-by-the-port).
 

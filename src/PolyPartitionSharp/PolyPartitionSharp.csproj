@@ -30,12 +30,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Generates the types newer C# features (init, required, ...) need on netstandard at compile time (no runtime dependency) -->
-    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" Condition="$(TargetFramework.StartsWith('netstandard'))" />
     <!-- netstandard2.0 (.NET Framework) has no System.Numerics.Vector2 -->
     <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" Condition="'$(TargetFramework)' == 'netstandard2.0'" />
-    <!-- netstandard2.0 has no Span<T>/ReadOnlySpan<T> (inbox from 2.1) -->
-    <PackageReference Include="System.Memory" Version="4.6.3" Condition="'$(TargetFramework)' == 'netstandard2.0'" />
   </ItemGroup>
 
   <ItemGroup>

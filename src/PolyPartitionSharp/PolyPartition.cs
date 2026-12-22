@@ -25,6 +25,13 @@ public static partial class PolyPartition
     /// counter-clockwise order. Vertices of all hole polygons have to be in clockwise order.
     /// </param>
     /// <param name="result">A list of polygons without holes.</param>
+    /// <remarks>
+    /// Inherited from upstream: the winding of a hole is not checked. A counter-clockwise hole is merged
+    /// as extra area instead of being cut out. Orient every hole clockwise first.
+    /// </remarks>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygons"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="polygons"/> contains a null polygon.</exception>
     public static bool TryRemoveHoles(IEnumerable<Polygon> polygons, out List<Polygon> result)
     {
         result = [];
@@ -37,6 +44,8 @@ public static partial class PolyPartition
     /// </summary>
     /// <param name="polygon">An input polygon to be triangulated. Vertices have to be in counter-clockwise order.</param>
     /// <param name="triangles">A list of triangles (result).</param>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygon"/> is null.</exception>
     public static bool TryTriangulateEC(Polygon polygon, out List<Polygon> triangles)
     {
         triangles = [];
@@ -53,6 +62,9 @@ public static partial class PolyPartition
     /// have to be in counter-clockwise order. Vertices of all hole polygons have to be in clockwise order.
     /// </param>
     /// <param name="triangles">A list of triangles (result).</param>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygons"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="polygons"/> contains a null polygon.</exception>
     public static bool TryTriangulateEC(IEnumerable<Polygon> polygons, out List<Polygon> triangles)
     {
         triangles = [];
@@ -65,6 +77,8 @@ public static partial class PolyPartition
     /// </summary>
     /// <param name="polygon">An input polygon to be triangulated. Vertices have to be in counter-clockwise order.</param>
     /// <param name="triangles">A list of triangles (result).</param>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygon"/> is null.</exception>
     public static bool TryTriangulateOPT(Polygon polygon, out List<Polygon> triangles)
     {
         triangles = [];
@@ -77,6 +91,12 @@ public static partial class PolyPartition
     /// </summary>
     /// <param name="polygon">An input polygon to be triangulated. Vertices have to be in counter-clockwise order.</param>
     /// <param name="triangles">A list of triangles (result).</param>
+    /// <remarks>
+    /// Inherited from upstream: on rare simple polygons this returns <see langword="false"/> where
+    /// <see cref="TryTriangulateEC(Polygon, out List{Polygon})"/> succeeds.
+    /// </remarks>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygon"/> is null.</exception>
     public static bool TryTriangulateMONO(Polygon polygon, out List<Polygon> triangles)
     {
         triangles = [];
@@ -93,11 +113,15 @@ public static partial class PolyPartition
     /// </param>
     /// <param name="triangles">A list of triangles (result).</param>
     /// <remarks>
-    /// Inherited from upstream: with holes, this can return <see langword="false"/> where
-    /// <see cref="TryTriangulateEC(IEnumerable{Polygon}, out List{Polygon})"/> succeeds, and a
+    /// Inherited from upstream: this can return <see langword="false"/> where
+    /// <see cref="TryTriangulateEC(IEnumerable{Polygon}, out List{Polygon})"/> succeeds (often with
+    /// holes, rarely without), and a
     /// counter-clockwise hole is not rejected but filled as a solid polygon. Orient every hole
     /// clockwise first.
     /// </remarks>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygons"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="polygons"/> contains a null polygon.</exception>
     public static bool TryTriangulateMONO(IEnumerable<Polygon> polygons, out List<Polygon> triangles)
     {
         triangles = [];
@@ -114,11 +138,14 @@ public static partial class PolyPartition
     /// </param>
     /// <param name="monotonePolygons">A list of monotone polygons (result).</param>
     /// <remarks>
-    /// Inherited from upstream: with holes, this can return <see langword="true"/> with a piece that is
-    /// neither simple nor monotone, and a counter-clockwise hole is not rejected but filled as a solid
+    /// Inherited from upstream: this can return <see langword="true"/> with a piece that is
+    /// neither simple nor monotone (often with holes, rarely without), and a counter-clockwise hole is not rejected but filled as a solid
     /// polygon. Prefer <see cref="TryTriangulateEC(IEnumerable{Polygon}, out List{Polygon})"/> for
     /// polygons with holes or validate the pieces, and orient every hole clockwise first.
     /// </remarks>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygons"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="polygons"/> contains a null polygon.</exception>
     public static bool TryMonotonePartition(IEnumerable<Polygon> polygons, out List<Polygon> monotonePolygons)
     {
         monotonePolygons = [];
@@ -134,6 +161,8 @@ public static partial class PolyPartition
     /// </summary>
     /// <param name="polygon">An input polygon to be partitioned. Vertices have to be in counter-clockwise order.</param>
     /// <param name="parts">Resulting list of convex polygons.</param>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygon"/> is null.</exception>
     public static bool TryConvexPartitionHM(Polygon polygon, out List<Polygon> parts)
     {
         parts = [];
@@ -150,6 +179,9 @@ public static partial class PolyPartition
     /// counter-clockwise order. Vertices of all hole polygons have to be in clockwise order.
     /// </param>
     /// <param name="parts">Resulting list of convex polygons.</param>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygons"/> is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="polygons"/> contains a null polygon.</exception>
     public static bool TryConvexPartitionHM(IEnumerable<Polygon> polygons, out List<Polygon> parts)
     {
         parts = [];
@@ -170,6 +202,8 @@ public static partial class PolyPartition
     /// Inherited from upstream: this can return <see langword="true"/> with a part that is not convex.
     /// Check every part for convexity if it matters (for example, physics colliders).
     /// </remarks>
+    /// <returns><see langword="true"/> on success; <see langword="false"/> if the input was rejected or the algorithm failed.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="polygon"/> is null.</exception>
     public static bool TryConvexPartitionOPT(Polygon polygon, out List<Polygon> parts)
     {
         parts = [];
@@ -376,6 +410,15 @@ public static partial class PolyPartition
         }
 
         var polys = new List<Polygon>(inpolys);
+
+        // Upstream reads point 0 of an empty hole (undefined behavior); fail instead of throwing.
+        for (iter = 0; iter < polys.Count; iter++)
+        {
+            if (polys[iter].IsHole && polys[iter].Count == 0)
+            {
+                return false;
+            }
+        }
 
         while (true)
         {

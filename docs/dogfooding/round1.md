@@ -213,6 +213,22 @@ Decision: keep the upstream names and behavior; defects A and B stay unfixed in 
 - Not doing: P1-3 (fixing A/B), P1-4 (renaming the suffixes), P2-8 (`IEquatable`), P2-9 (overloads,
   finite-coordinate checks).
 
+## Corrections (0.1.1 maintenance)
+
+Found while adding regression tests; the statements above are left as written.
+
+- Defect B also occurs without holes: 5 of 3000 random float star polygons (0.17%), e.g.
+  `(53,47) (16,38) (-11,87) (-11,17) (-58,26) (-23,-2) (-29,-27) (-5,-19) (4,-42) (50,-64) (82,-45) (78,18)`.
+  "Without holes: 0 failures" held only for the round 1 sample. The ported code matches upstream line
+  for line here, but this input was not run against an upstream build.
+- Defect C also affects `TryRemoveHoles`: it merges a counter-clockwise hole and returns `true` with area 20.
+- "Wrong outer winding returns `false` from all six algorithms" holds for 4 or more points. A clockwise
+  triangle is returned as is by EC, OPT and HM (the upstream n == 3 shortcut).
+- "Hole outside the outer: `false` everywhere" does not hold for MONO when the hole lies to the right of
+  the outer: `TryTriangulateMONO` and `TryMonotonePartition` return `true`.
+- A hole with 0 points threw `IndexOutOfRangeException` from `TryRemoveHoles`, `TryTriangulateEC` and
+  `TryConvexPartitionHM` (upstream: undefined behavior). Fixed in 0.1.1: they return `false`.
+
 ## Assets
 
 `%TEMP%\dogfood-PolyPartitionSharp` holds the scenarios (`dotnet run -c Release -- 1..7`), `Compare.cs`

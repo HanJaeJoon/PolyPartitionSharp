@@ -1,4 +1,5 @@
 using System.Numerics;
+using static PolyPartitionSharp.Tests.TestHelpers;
 
 namespace PolyPartitionSharp.Tests;
 
@@ -114,17 +115,5 @@ public class PolyPartitionTests
             nameof(Square) => Square,
             _ => LShape,
         };
-    }
-
-    private static double Area(Polygon polygon)
-    {
-        double area = 0;
-        for (int i = 0; i < polygon.Count; i++)
-        {
-            Vector2 a = polygon[i].Position;
-            Vector2 b = polygon[(i + 1) % polygon.Count].Position;
-            area += ((double)a.X * b.Y) - ((double)a.Y * b.X);
-        }
-        return area / 2;
     }
 }
