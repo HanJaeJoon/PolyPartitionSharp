@@ -14,6 +14,7 @@
     <RepositoryUrl>https://github.com/HanJaeJoon/PolyPartitionSharp.git</RepositoryUrl>
     <PackageTags>Polygon, Triangulation, ConvexPartition, EarClipping, Geometry, 2D, CSharp, .NET</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <RepositoryType>git</RepositoryType>
     <Copyright>Copyright (c) HanJaeJoon</Copyright>
     <PackageReleaseNotes>See https://github.com/HanJaeJoon/PolyPartitionSharp/blob/main/CHANGELOG.md</PackageReleaseNotes>
@@ -36,6 +37,7 @@
 
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
